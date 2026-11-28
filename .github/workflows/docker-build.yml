@@ -18,3 +18,18 @@ jobs:
 
       - name: Build Docker image
         run: docker build --pull --tag "s13-training-camps:${GITHUB_SHA}" .
+
+      - name: Show built image
+        run: |
+          image="s13-training-camps:${GITHUB_SHA}"
+          docker image ls --no-trunc "$image"
+          image_id="$(docker image inspect --format '{{.Id}}' "$image")"
+          image_size="$(docker image inspect --format '{{.Size}}' "$image")"
+          created="$(docker image inspect --format '{{.Created}}' "$image")"
+          {
+            echo "### Built Docker image"
+            echo
+            echo "| Tag | Image ID | Size (bytes) | Created |"
+            echo "| --- | --- | ---: | --- |"
+            printf '| `%s` | `%s` | %s | %s |\n' "$image" "$image_id" "$image_size" "$created"
+          } >> "$GITHUB_STEP_SUMMARY"
