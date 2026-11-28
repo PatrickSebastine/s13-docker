@@ -50,4 +50,4 @@ Use `docker volume rm s13-training-camps-data` only when you intentionally want 
 
 ## CI/CD
 
-`.github/workflows/docker-build.yml` builds the image on every branch push using GitHub's hosted `ubuntu-latest` runner. No self-hosted runner, repository variables, or secrets are required. GitHub Actions usage may be subject to account-specific included minutes and limits.
+`.github/workflows/docker-build.yml` builds the image on every branch push using GitHub's hosted `ubuntu-latest` runner. Each run tags the image with that commit's full SHA. No self-hosted runner, repository variables, or secrets are required. GitHub Actions usage may be subject to account-specific included minutes and limits.
