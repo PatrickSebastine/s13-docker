@@ -40,13 +40,13 @@ jobs:
         if: github.ref == 'refs/heads/develop'
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          username: ${{ secrets.PUSEBASTINE_DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Push image to Docker Hub
         if: github.ref == 'refs/heads/develop'
         env:
-          IMAGE_REPOSITORY: deveopseasylearning/s13-training-camps
+          IMAGE_REPOSITORY: devopseasylearning/s13-training-camps
         run: |
           local_image="s13-training-camps:${GITHUB_SHA}"
           docker tag "$local_image" "${IMAGE_REPOSITORY}:${GITHUB_SHA}"
