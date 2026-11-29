@@ -9,6 +9,8 @@ jobs:
   build:
     name: Build image
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,4 +34,28 @@ jobs:
             echo "| Tag | Image ID | Size (bytes) | Created |"
             echo "| --- | --- | ---: | --- |"
             printf '| `%s` | `%s` | %s | %s |\n' "$image" "$image_id" "$image_size" "$created"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Log in to Docker Hub
+        if: github.ref == 'refs/heads/develop'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push image to Docker Hub
+        if: github.ref == 'refs/heads/develop'
+        env:
+          IMAGE_REPOSITORY: deveopseasylearning/s13-training-camps
+        run: |
+          local_image="s13-training-camps:${GITHUB_SHA}"
+          docker tag "$local_image" "${IMAGE_REPOSITORY}:${GITHUB_SHA}"
+          docker tag "$local_image" "${IMAGE_REPOSITORY}:latest"
+          docker push "${IMAGE_REPOSITORY}:${GITHUB_SHA}"
+          docker push "${IMAGE_REPOSITORY}:latest"
+          {
+            echo "### Published Docker image"
+            echo
+            echo "- \`${IMAGE_REPOSITORY}:${GITHUB_SHA}\`"
+            echo "- \`${IMAGE_REPOSITORY}:latest\`"
           } >> "$GITHUB_STEP_SUMMARY"
