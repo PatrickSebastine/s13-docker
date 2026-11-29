@@ -10,16 +10,16 @@ The `app` container provides everything:
 - Course catalog API
 - Student registration and login API
 - Enrollment API
-- File-based demo persistence through the `app-data` Docker volume
+- File-based demo persistence through the `s13-training-camps-data` Docker volume
 
-The application uses only the Node.js standard library and has no package dependencies. CI builds the image on every branch push and tags it with the full Git commit SHA; local builds use `latest` when `IMAGE_TAG` is not set.
+The application uses only the Node.js standard library and has no package dependencies. The container listens internally on port `8080` (as the non-root `node` user) and is published on host port `80` (`-p 80:8080`), serving the site at <http://localhost>. CI builds the image on every branch push and tags it with the full Git commit SHA; pushes to `develop` also publish `latest` to `pusebastine/s13-training-camps`.
 
 ## Tools used
 
 - HTML5, CSS3, and vanilla JavaScript
 - Node.js 22
-- Docker and Docker Compose
-- Forgejo Actions
+- Docker
+- GitHub Actions
 - Git and curl
 
 ## Run
@@ -27,17 +27,17 @@ The application uses only the Node.js standard library and has no package depend
 ```bash
 docker build -t s13-training-camps:latest .
 docker volume create s13-training-camps-data
-docker run -d --name s13-training-camps --restart unless-stopped -p 8080:8080 -v s13-training-camps-data:/data s13-training-camps:latest
+docker run -d --name s13-training-camps --restart unless-stopped -p 80:8080 -v s13-training-camps-data:/data s13-training-camps:latest
 ```
 
-Open <http://localhost:8080>.
+Open <http://localhost>.
 
 ## Verify
 
 ```bash
 docker ps --filter name=s13-training-camps
-curl http://localhost:8080/health
-curl http://localhost:8080/api/courses
+curl http://localhost/health
+curl http://localhost/api/courses
 ```
 
 ## Stop
