@@ -1,0 +1,5 @@
+# Ignore local assistant configuration and generated files.
+**/*[Cc][Oo][Pp][Ii][Ll][Oo][Tt]*
+**/*[Aa][Nn][Tt][Ii][Gg][Rr][Aa][Vv][Ii][Tt][Yy]*
+**/*[Cc][Oo][Dd][Ee][Xx]*
+**/*[Cc][Ll][Aa][Uu][Dd][Ee]*
