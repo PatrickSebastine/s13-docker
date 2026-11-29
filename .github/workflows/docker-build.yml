@@ -13,7 +13,7 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Verify Docker is available
         run: docker version
@@ -49,7 +49,7 @@ jobs:
 
       - name: Log in to Docker Hub
         if: github.ref == 'refs/heads/develop'
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: pusebastine
           password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -57,7 +57,7 @@ jobs:
       - name: Push image to Docker Hub
         if: github.ref == 'refs/heads/develop'
         env:
-          IMAGE_REPOSITORY: devopseasylearning/s13-training-camps
+          IMAGE_REPOSITORY: pusebastine/s13-training-camps
         run: |
           local_image="s13-training-camps:${GITHUB_SHA}"
           docker tag "$local_image" "${IMAGE_REPOSITORY}:${GITHUB_SHA}"
